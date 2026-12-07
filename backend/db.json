@@ -1,0 +1,291 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1776865888237,
+      "nome": "jesus",
+      "cpf": "0000000000000",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T13:51:28.237Z"
+    },
+    {
+      "id": 1778767273416,
+      "nome": "yan",
+      "cpf": "53434449.9.449",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-14T14:01:13.416Z"
+    },
+    {
+      "id": 1778843781579,
+      "nome": "adriana",
+      "cpf": "45455435",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-05-15T11:16:21.579Z"
+    },
+    {
+      "id": 1792673810989,
+      "nome": "emilly",
+      "cpf": "09028671137",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T12:56:50.989Z"
+    },
+    {
+      "id": 1792674417510,
+      "nome": "beatriz peronico dos reis",
+      "cpf": "1231445436",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T13:06:57.510Z"
+    },
+    {
+      "id": 1792675265975,
+      "nome": "biazika",
+      "cpf": "31454536547",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-10-22T13:21:05.975Z"
+    },
+    {
+      "id": 1792677050431,
+      "nome": "bia",
+      "cpf": "12435346536",
+      "tipo": "Convenio",
+      "status": "aguardando_triagem",
+      "createdAt": "2026-10-22T13:50:50.431Z"
+    },
+    {
+      "id": 1792677101062,
+      "nome": "beatriz peronico dos reis",
+      "cpf": "34515",
+      "tipo": "Convenio",
+      "status": "aguardando_triagem",
+      "createdAt": "2026-10-22T13:51:41.062Z"
+    },
+    {
+      "id": 1792677323013,
+      "nome": "bia",
+      "cpf": "124436577",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-10-22T13:55:23.013Z"
+    },
+    {
+      "id": 1792678702308,
+      "nome": "www",
+      "cpf": "3423415453",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-10-22T14:18:22.308Z"
+    },
+    {
+      "id": 1794488401256,
+      "nome": "beatriz peronico dos reis",
+      "cpf": "89859887452346",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-12T13:00:01.256Z"
+    },
+    {
+      "id": 1794488933007,
+      "nome": "beleezek",
+      "cpf": "43453574580",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-12T13:08:53.007Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1776857571101,
+      "nome": "Emily",
+      "sintomas": "dor no olho",
+      "temp": "39",
+      "risco": "vermelho",
+      "alergia": "pipiro",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776865942693,
+      "nome": "jesus",
+      "sintomas": "dor no olho grego",
+      "temp": "40",
+      "risco": "vermelho",
+      "alergia": "mulher ",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1776871956701,
+      "nome": "ENZO",
+      "sintomas": "DOR NO OLHO GREGO",
+      "temp": "48",
+      "risco": "vermelho",
+      "alergia": "MULHER",
+      "status": "aguardando_medico"
+    },
+    {
+      "id": 1778767334260,
+      "nome": "yan",
+      "sintoma": "hemorragia",
+      "temperatura": 37,
+      "alergia": "dipirona",
+      "observacao": "nenhuma ",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-14T14:02:14.260Z"
+    },
+    {
+      "id": 1778843835856,
+      "nome": "adriana ",
+      "sintoma": "hemorragia",
+      "temperatura": 37,
+      "alergia": "dipirona",
+      "observacao": "",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-05-15T11:17:15.856Z"
+    },
+    {
+      "id": 1792673650836,
+      "nome": "emilly",
+      "sintoma": "vomito",
+      "temperatura": 37,
+      "alergia": "a dipirona",
+      "observacao": "kascnkjdnskth57ukjscbxfcgerzast54jnhvter",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T12:54:10.836Z"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1776857474039,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-04-22T11:31:14.039Z"
+    },
+    {
+      "id": 1776857595380,
+      "paciente": "Emily",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-04-22T11:33:15.380Z"
+    },
+    {
+      "id": 1776865995021,
+      "paciente": "jesus",
+      "diagnostico": "curado",
+      "medicacao": "noboton",
+      "obs": "",
+      "createdAt": "2026-04-22T13:53:15.021Z"
+    },
+    {
+      "id": 1776872012556,
+      "paciente": "ENZO",
+      "diagnostico": "JA ERA ",
+      "medicacao": "NUBOTOM",
+      "obs": "",
+      "createdAt": "2026-04-22T15:33:32.556Z"
+    },
+    {
+      "id": 1778767388545,
+      "paciente": "yan",
+      "diagnostico": "test",
+      "medicacao": "test",
+      "obs": "teste",
+      "createdAt": "2026-05-14T14:03:08.545Z"
+    },
+    {
+      "id": 1781007572717,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:32.717Z"
+    },
+    {
+      "id": 1781007577323,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:37.323Z"
+    },
+    {
+      "id": 1781007795864,
+      "paciente": "adriana ",
+      "diagnostico": "teste",
+      "medicacao": "Soro fisiológico",
+      "obs": "teste",
+      "createdAt": "2026-06-09T12:23:15.864Z"
+    },
+    {
+      "id": 1781007993318,
+      "paciente": "testee444",
+      "diagnostico": "ewrwewer",
+      "medicacao": "Amoxicilina",
+      "obs": "gergefregreggerg",
+      "createdAt": "2026-06-09T12:26:33.318Z"
+    },
+    {
+      "id": 1781009371706,
+      "paciente": "Emily",
+      "diagnostico": "dfhdfhfhsf",
+      "medicacao": "Amoxicilina",
+      "obs": "dfhdfhdfhdfs",
+      "createdAt": "2026-06-09T12:49:31.706Z"
+    }
+  ],
+  "chamadas": [
+    {
+      "id": 1796657426119,
+      "paciente": "jesus",
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "data": "2026-12-07T15:30:26.119Z"
+    },
+    {
+      "id": 1796393583046,
+      "paciente": "emilly",
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "data": "2026-12-04T14:13:03.046Z"
+    },
+    {
+      "id": 1794488947974,
+      "paciente": "beleezek",
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "data": "2026-11-12T13:09:07.974Z"
+    },
+    {
+      "id": 1794488812703,
+      "paciente": "emilly",
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "data": "2026-11-12T13:06:52.703Z"
+    }
+  ]
+}

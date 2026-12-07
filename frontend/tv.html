@@ -1,0 +1,753 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mídia Indoor - TV</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #525252;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      min-height: 100vh;
+
+      overflow: hidden;
+    }
+
+
+    /* ==============================
+       CONTAINER
+    ============================== */
+
+    .tv-container {
+      display: flex;
+
+      width: 95vw;
+      height: 90vh;
+
+      gap: 18px;
+    }
+
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+
+      width: 35%;
+
+      gap: 18px;
+
+      min-width: 0;
+    }
+
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+
+      width: 65%;
+
+      gap: 18px;
+
+      min-width: 0;
+    }
+
+
+    /* ==============================
+       CAIXAS
+    ============================== */
+
+    .box {
+      background-color: #2e2c2d;
+
+      border: 6px solid #fffcf9;
+
+      border-radius: 15px;
+
+      padding: 20px;
+
+      display: flex;
+      flex-direction: column;
+
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.3);
+
+      min-height: 0;
+      min-width: 0;
+    }
+
+
+    .box-title {
+      color: #ffffff;
+
+      font-size: 2.2vw;
+
+      font-weight: bold;
+
+      text-transform: uppercase;
+
+      text-shadow:
+        1px 1px 2px rgba(0, 0, 0, 0.4);
+
+      margin-bottom: 12px;
+    }
+
+
+    /* ==============================
+       LOCAL
+    ============================== */
+
+    .local-box {
+      flex: 1;
+    }
+
+
+    .local-number {
+      color: #d893a7;
+
+      font-size: 9vw;
+
+      font-weight: bold;
+
+      line-height: 1;
+    }
+
+
+    .local-type {
+      color: #d893a7;
+
+      font-size: 2vw;
+
+      font-weight: bold;
+
+      margin-top: 6px;
+    }
+
+
+    /* ==============================
+       HISTÓRICO
+    ============================== */
+
+    .history-box {
+      flex: 1;
+
+      justify-content: flex-start;
+      align-items: flex-start;
+
+      overflow: hidden;
+    }
+
+
+    .history-box .box-title {
+      font-size: 1.8vw;
+
+      align-self: center;
+    }
+
+
+    #history-list {
+      list-style: none;
+
+      width: 100%;
+
+      color: #f68ad4;
+
+      font-size: 1.5vw;
+
+      font-weight: bold;
+
+      text-align: left;
+
+      overflow-wrap: anywhere;
+    }
+
+
+    #history-list li {
+      margin-bottom: 8px;
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.15);
+
+      padding-bottom: 5px;
+    }
+
+
+    /* ==============================
+       PACIENTE
+    ============================== */
+
+    .patient-box {
+      flex: 3;
+
+      overflow: hidden;
+    }
+
+
+    .patient-name {
+      color: #dd85b8;
+
+      font-size: 6.5vw;
+
+      font-weight: bold;
+
+      line-height: 1.2;
+
+      overflow-wrap: anywhere;
+
+      max-width: 100%;
+    }
+
+
+    /* ==============================
+       LOGO
+    ============================== */
+
+    .logo-box {
+      flex: 1;
+
+      overflow: hidden;
+    }
+
+
+    .logo-text {
+      color: #f68ad4;
+
+      font-size: 2.5vw;
+
+      font-weight: bold;
+
+      text-transform: uppercase;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 18px;
+
+      flex-wrap: wrap;
+    }
+
+
+    .hospital-logo {
+      width: 110px;
+
+      max-height: 100px;
+
+      object-fit: contain;
+
+      border-radius: 12px;
+    }
+
+
+    /* ==============================
+       ANIMAÇÃO
+    ============================== */
+
+    @keyframes flash {
+
+      0%, 100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+
+    }
+
+
+    .flash {
+      animation:
+        flash 0.5s ease 3;
+    }
+
+
+    /* ==============================
+       CELULAR
+    ============================== */
+
+    @media (max-width: 700px) {
+
+      .tv-container {
+        width: 96vw;
+
+        height: 94vh;
+
+        gap: 8px;
+      }
+
+
+      .left-panel,
+      .right-panel {
+        gap: 8px;
+      }
+
+
+      .box {
+        padding: 8px;
+
+        border-width: 3px;
+
+        border-radius: 8px;
+      }
+
+
+      .box-title {
+        font-size: 3vw;
+      }
+
+
+      .local-number {
+        font-size: 12vw;
+      }
+
+
+      .local-type {
+        font-size: 3vw;
+      }
+
+
+      .history-box .box-title {
+        font-size: 2.8vw;
+      }
+
+
+      #history-list {
+        font-size: 2.5vw;
+      }
+
+
+      .patient-name {
+        font-size: 7vw;
+      }
+
+
+      .logo-text {
+        font-size: 3vw;
+
+        gap: 6px;
+      }
+
+
+      .hospital-logo {
+        width: 55px;
+
+        max-height: 55px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <div class="tv-container">
+
+
+    <!-- ==========================
+         LADO ESQUERDO
+    ========================== -->
+
+    <div class="left-panel">
+
+
+      <div class="box local-box">
+
+        <div class="box-title" id="local-tipo">
+          GUICHÊ
+        </div>
+
+        <div class="local-number" id="local-numero">
+          01
+        </div>
+
+      </div>
+
+
+      <div class="box history-box">
+
+        <div class="box-title">
+          ÚLTIMAS CHAMADAS
+        </div>
+
+
+        <ul id="history-list">
+
+          <li>
+            Nenhuma chamada realizada.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ==========================
+         LADO DIREITO
+    ========================== -->
+
+    <div class="right-panel">
+
+
+      <div class="box patient-box">
+
+        <div class="box-title">
+          PACIENTE
+        </div>
+
+
+        <div
+          class="patient-name"
+          id="patient-name">
+
+          AGUARDANDO...
+
+        </div>
+
+      </div>
+
+
+
+      <div class="box logo-box">
+
+        <div class="logo-text">
+
+          <img
+            src="/ChatGPT%20Image%2021%20de%20ago.%20de%202026,%2010_56_00.png"
+            alt="Logo Crona Soul"
+            class="hospital-logo"
+            onerror="this.style.display='none';"
+          >
+
+
+          <span>
+            Crona Soul<br>
+            Hospitalar
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <script>
+
+    // Guarda a última chamada exibida
+    let ultimaChamada = "";
+
+
+    // ==========================================
+    // ATUALIZAR TV
+    // ==========================================
+
+    async function atualizar() {
+
+      try {
+
+        const resposta = await fetch(
+          "/tv/chamada?t=" + Date.now(),
+          {
+            cache: "no-store"
+          }
+        );
+
+
+        if (!resposta.ok) {
+
+          throw new Error(
+            "Erro HTTP " +
+            resposta.status
+          );
+
+        }
+
+
+        const dados =
+          await resposta.json();
+
+
+        console.log(
+          "📺 Dados recebidos pela TV:",
+          dados
+        );
+
+
+        const chamada =
+          dados.chamada;
+
+
+        const nomePaciente =
+          document.getElementById(
+            "patient-name"
+          );
+
+
+        const localTipo =
+          document.getElementById(
+            "local-tipo"
+          );
+
+
+        const localNumero =
+          document.getElementById(
+            "local-numero"
+          );
+
+
+
+        // ======================================
+        // EXISTE UMA CHAMADA
+        // ======================================
+
+        if (chamada) {
+
+          const nome =
+            chamada.paciente ||
+            chamada.nome ||
+            "AGUARDANDO...";
+
+
+          const tipo =
+            chamada.localTipo ||
+            chamada.local ||
+            "GUICHÊ";
+
+
+          const numero =
+            chamada.localNumero ||
+            chamada.numero ||
+            "01";
+
+
+          nomePaciente.textContent =
+            nome;
+
+
+          localTipo.textContent =
+            tipo;
+
+
+          localNumero.textContent =
+            numero;
+
+
+
+          // ==================================
+          // DETECTAR NOVA CHAMADA
+          // ==================================
+
+          const identificador =
+            String(
+              chamada.id ||
+              chamada.data ||
+              chamada.paciente +
+              "-" +
+              chamada.localTipo +
+              "-" +
+              chamada.localNumero
+            );
+
+
+          if (
+            identificador !==
+            ultimaChamada
+          ) {
+
+            nomePaciente.classList.remove(
+              "flash"
+            );
+
+
+            // Reinicia a animação
+            void nomePaciente.offsetWidth;
+
+
+            nomePaciente.classList.add(
+              "flash"
+            );
+
+
+            ultimaChamada =
+              identificador;
+
+          }
+
+        }
+
+
+        // ======================================
+        // NÃO EXISTE CHAMADA
+        // ======================================
+
+        else {
+
+          nomePaciente.textContent =
+            "AGUARDANDO...";
+
+
+          localTipo.textContent =
+            "GUICHÊ";
+
+
+          localNumero.textContent =
+            "--";
+
+        }
+
+
+
+        // ======================================
+        // HISTÓRICO
+        // ======================================
+
+        const lista =
+          document.getElementById(
+            "history-list"
+          );
+
+
+        lista.replaceChildren();
+
+
+        const historico =
+          Array.isArray(
+            dados.historico
+          )
+            ? dados.historico
+            : [];
+
+
+        if (
+          historico.length === 0
+        ) {
+
+          const item =
+            document.createElement(
+              "li"
+            );
+
+
+          item.textContent =
+            "Nenhuma chamada realizada.";
+
+
+          lista.appendChild(
+            item
+          );
+
+        }
+
+
+        else {
+
+          historico
+            .slice(0, 4)
+            .forEach(
+              chamadaHistorico => {
+
+                const item =
+                  document.createElement(
+                    "li"
+                  );
+
+
+                item.textContent =
+                  (
+                    chamadaHistorico.localTipo ||
+                    "GUICHÊ"
+                  ) +
+
+                  " " +
+
+                  (
+                    chamadaHistorico.localNumero ||
+                    "01"
+                  ) +
+
+                  " - " +
+
+                  (
+                    chamadaHistorico.paciente ||
+                    chamadaHistorico.nome ||
+                    "Paciente"
+                  );
+
+
+                lista.appendChild(
+                  item
+                );
+
+              }
+            );
+
+        }
+
+      }
+
+
+      catch (erro) {
+
+        console.error(
+          "❌ Erro ao atualizar a TV:",
+          erro
+        );
+
+      }
+
+    }
+
+
+
+    // ==========================================
+    // PRIMEIRA ATUALIZAÇÃO
+    // ==========================================
+
+    atualizar();
+
+
+
+    // Atualiza a cada 2 segundos
+    setInterval(
+      atualizar,
+      2000
+    );
+
+  </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+    <title>Administração - Sentinela</title>
+
+
+
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="index.html"
+           style="text-decoration:none;color:#3498db;">
+            Voltar para o login
+        </a>
+
+        <h2>Cadastrar usuário</h2>
+
+        <form id="formUsuario">
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Nome de usuário (login)"
+                required
+            >
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+                required
+            >
+
+            <select id="tipo" required>
+                <option value="">Selecione o setor</option>
+                <option value="atendimento">Atendimento</option>
+                <option value="triagem">Triagem</option>
+                <option value="medico">Médico</option>
+            </select>
+
+            <button type="submit" id="btnCadastrar">
+                Cadastrar usuário
+            </button>
+        </form>
+
+        <p id="mensagem"></p>
+
+        <hr style="margin:25px 0;border:none;border-top:1px solid #ccc;">
+
+        <h3>Usuários cadastrados</h3>
+
+        <div id="listaUsuarios">Carregando usuários...</div>
+    </div>
+
+    <script>
+        const form = document.getElementById("formUsuario");
+        const mensagem = document.getElementById("mensagem");
+        const lista = document.getElementById("listaUsuarios");
+        const botao = document.getElementById("btnCadastrar");
+
+        // Cadastrar usuário
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const senha = document.getElementById("senha").value;
+            const tipo = document.getElementById("tipo").value;
+
+            mensagem.textContent = "";
+            botao.disabled = true;
+
+            try {
+                const resposta = await fetch("/usuarios", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        usuario: usuario,
+                        senha: senha,
+                        tipo: tipo
+                    })
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    mensagem.textContent =
+                        dados.erro || "Não foi possível cadastrar.";
+                    mensagem.style.color = "red";
+                    return;
+                }
+
+                mensagem.textContent =
+                    dados.mensagem || "Usuário cadastrado com sucesso!";
+                mensagem.style.color = "green";
+
+                form.reset();
+
+                await carregarUsuarios();
+
+            } catch (erro) {
+                console.error("Erro no cadastro:", erro);
+
+                mensagem.textContent =
+                    "Erro de conexão. Confira se o servidor está ligado.";
+                mensagem.style.color = "red";
+
+            } finally {
+                botao.disabled = false;
+            }
+        });
+
+        // Listar usuários
+        async function carregarUsuarios() {
+            try {
+                const resposta = await fetch("/usuarios");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar usuários.");
+                }
+
+                const usuarios = await resposta.json();
+
+                lista.innerHTML = "";
+
+                if (!Array.isArray(usuarios) || usuarios.length === 0) {
+                    lista.textContent = "Nenhum usuário cadastrado.";
+                    return;
+                }
+
+                usuarios.forEach(function(u) {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const nome = document.createElement("p");
+                    nome.textContent = "Usuário: " + u.usuario;
+
+                    const setor = document.createElement("p");
+                    setor.textContent = "Setor: " + u.tipo;
+
+                    card.appendChild(nome);
+                    card.appendChild(setor);
+                    lista.appendChild(card);
+                });
+
+            } catch (erro) {
+                console.error("Erro ao carregar usuários:", erro);
+                lista.textContent =
+                    "Não foi possível carregar os usuários.";
+            }
+        }
+
+        // Carregar a lista ao abrir a página
+        carregarUsuarios();
+    </script>
+</body>
+</html>
